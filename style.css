@@ -2,40 +2,44 @@
 * {
     margin: 0;
     padding: 0;
-   box-box-sizing: border-box;
-   font-family: 'Arial', sans-serif;
+    box-sizing: border-box;
 }
 
 :root {
     --bg-dark: #121214;
     --bg-card: #1a1a1e;
+    --border: #2a2a30;
     --text-main: #f5f5f7;
-    --primary-purple: #91456ff; /*Twitch inspired*/
-    --primary-red: #ff0000; /*YouTube inspired*/
-    --accent: #00f2fe;   
+    --text-muted: #a1a1aa;
+    --primary-purple: #9146ff; /* Twitch inspired */
+    --primary-red: #ff0000; /* YouTube inspired */
+    --accent: #00f2fe;
 }
 
+html {
+    scroll-behavior: smooth;
+}
 
 body {
+    font-family: Arial, sans-serif;
     background-color: var(--bg-dark);
     color: var(--text-main);
     line-height: 1.6;
-    padding-bottom: 60px;
 }
 
 a {
     text-decoration: none;
     color: inherit;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 /* Navigation Header */
 header {
-    background-color: rgba(26,26,30,0.95);
+    background-color: rgba(26, 26, 30, 0.95);
     position: sticky;
     top: 0;
     z-index: 100;
-    border-bottom: 1px solid #2a2a30;
+    border-bottom: 1px solid var(--border);
     backdrop-filter: blur(10px);
 }
 
@@ -54,6 +58,7 @@ nav .logo a {
     letter-spacing: 1px;
     background: linear-gradient(45deg, var(--primary-purple), var(--primary-red));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -69,8 +74,7 @@ nav ul li a {
 }
 
 nav ul li a:hover {
-    color: var(--text-main);
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    color: var(--accent);
 }
 
 /* Main Layout */
@@ -78,6 +82,11 @@ main {
     max-width: 1000px;
     margin: 0 auto;
     padding: 0 2rem;
+}
+
+/* Keep section headings visible below the sticky header */
+section {
+    scroll-margin-top: 100px;
 }
 
 /* Hero Section */
@@ -90,7 +99,6 @@ main {
     justify-content: center;
 }
 
-
 .hero h1 {
     font-size: 3.5rem;
     margin-bottom: 1rem;
@@ -100,10 +108,29 @@ main {
 
 .hero p {
     font-size: 1.2rem;
-    color: var(--text-muted);
     max-width: 600px;
     margin-bottom: 2.5rem;
+}
 
+/* Accent Color Switcher */
+.theme-switcher {
+    margin-bottom: 1.5rem;
+}
+
+.theme-btn {
+    padding: 5px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 15px;
+    border: none;
+    background: var(--btn-color);
+    color: #fff;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease;
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
 }
 
 .hero-buttons {
@@ -113,44 +140,46 @@ main {
     justify-content: center;
 }
 
-/*Streaming Buttons */
+/* Streaming Buttons */
 .btn {
     padding: 0.8rem 2rem;
     border-radius: 50px;
     font-weight: 600;
     font-size: 1rem;
     display: inline-block;
+    color: #fff;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-.hero-buttons .btn:nth-child(1) {
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-youtube {
     background-color: var(--primary-red);
-    color: #fff;
 }
 
-.hero-buttons .btn:nth-child(1):hover {
+.btn-youtube:hover {
     background-color: #cc0000;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
 }
 
-.hero-buttons .btn:nth-child(2) {
+.btn-twitch {
     background-color: var(--primary-purple);
-    color: #fff;
 }
 
-.hero-buttons .btn:nth-child(2):hover {
+.btn-twitch:hover {
     background-color: #772ce8;
-    transform: translateY(-3px);
     box-shadow: 0 6px 20px rgba(145, 70, 255, 0.4);
 }
 
-/* Content Secions (About & Contact) */
+/* Content Sections (About & Contact) */
 .about-section, .contact-section {
     background-color: var(--bg-card);
     border-radius: 16px;
     padding: 2.5rem;
-    border: 1px solid #2a2a30;
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
 }
 
 h2 {
@@ -169,6 +198,7 @@ h2::after {
     height: 3px;
     background-color: var(--accent);
     border-radius: 2px;
+    transition: background-color 0.3s ease;
 }
 
 p {
@@ -177,14 +207,14 @@ p {
     font-size: 1.05rem;
 }
 
-/*Contact List*/
+/* Contact List */
 .contact-section ul {
     list-style: none;
     margin-top: 1rem;
 }
 
 .contact-section ul li {
-   font-size: 1.1rem;
+    font-size: 1.1rem;
 }
 
 .contact-section ul li a {
@@ -197,18 +227,35 @@ p {
     opacity: 0.9;
 }
 
-/*Responsive Adjustments*/
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Responsive Adjustments */
 @media (max-width: 768px) {
     nav {
         flex-direction: column;
         gap: 1rem;
     }
 
-   nav ul {
-     gap: 1.2rem;
-     flex-wrap: wrap;
-     justify-content: center;
-    }   
+    nav ul {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    section {
+        scroll-margin-top: 160px;
+    }
 
     .hero h1 {
         font-size: 2.5rem;
@@ -222,5 +269,6 @@ p {
 
     .btn {
         text-align: center;
-        width: 100%;    
+        width: 100%;
     }
+}
